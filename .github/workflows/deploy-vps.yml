@@ -24,8 +24,12 @@ jobs:
         run: |
           javac --release 17 -d out $(find src -name '*.java')
           mkdir -p dist/javapong
-          jar cfe dist/javapong/JavaPong.jar Javapong -C out .
+          # Versioned jar name so browser and Cloudflare caches never serve an old build
+          JAR="JavaPong-${GITHUB_SHA::8}.jar"
+          jar cfe "dist/javapong/$JAR" Javapong -C out .
           cp -r resources fonts web/index.html dist/javapong/
+          sed -i "s#/JavaPong.jar#/$JAR#" dist/javapong/index.html
+          grep -q "$JAR" dist/javapong/index.html
 
       - name: Upload site
         uses: actions/upload-artifact@v4
