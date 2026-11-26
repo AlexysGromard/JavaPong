@@ -2,11 +2,19 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>JavaPong</title>
   <script src="https://cjrtnc.leaningtech.com/5.0/loader.js"></script>
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #000; }
+    body { display: flex; flex-direction: column; color: #aaa; font-family: sans-serif; text-align: center; }
+    p { margin: 6px 0; font-size: 14px; }
+    #game { flex: 1; min-height: 0; }
+  </style>
 </head>
-<body style="margin:0;background:#000;color:#aaa;font-family:sans-serif;text-align:center">
+<body>
   <p>2 joueurs : <b>Z / S</b> (gauche) et <b>↑ / ↓</b> (droite)</p>
+  <div id="game"></div>
   <script type="module">
     // CheerpJ has no audio mixer for javax.sound: utils.AudioPlayer calls these natives instead.
     let music = null;
@@ -28,7 +36,7 @@
     };
 
     await cheerpjInit({ version: 17, javaProperties: ["javapong.root=/app/javapong"], natives });
-    cheerpjCreateDisplay(1000, 650);
+    cheerpjCreateDisplay(-1, -1, document.getElementById("game")); // fill the container
     await cheerpjRunJar("/app/javapong/JavaPong.jar");
   </script>
 </body>
