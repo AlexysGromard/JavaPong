@@ -23,7 +23,7 @@ public class Menu extends View {
     Menu(){
          setBackground(new  Color(13, 13, 13));
         try {
-            backgroundImage = ImageIO.read(new File("resources/menu_background.png"));
+            backgroundImage = ImageIO.read(utils.AppFiles.get("resources/menu_background.png"));
         } catch (Exception e) {
             e.printStackTrace();
         }

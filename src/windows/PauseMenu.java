@@ -19,7 +19,7 @@ public class PauseMenu extends View{
     PauseMenu(){
         setBackground(new Color(13, 13, 13));
         try {
-            backgroundImage = ImageIO.read(new File("resources/result_background.png"));
+            backgroundImage = ImageIO.read(utils.AppFiles.get("resources/result_background.png"));
         } catch (Exception e) {
             e.printStackTrace();
         }

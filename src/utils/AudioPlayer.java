@@ -11,6 +11,10 @@ import java.io.IOException;
  */
 public class AudioPlayer {
     private static Clip clip;
+    // Web version (CheerpJ): javax.sound has no mixer, sounds are played in JS (see web/index.html)
+    private static final boolean WEB = System.getProperty("javapong.root") != null;
+    private static native void webPlay(String path, boolean loop);
+    private static native void webStop();
 
     /**
      * Plays the specified audio file associated with the given {@code Sound} instance.
@@ -20,6 +24,7 @@ public class AudioPlayer {
      * @param sound The {@code Sound} instance representing the audio file to be played.
      */
     public static void play(Sound sound) {
+        if (WEB) { webPlay(sound.getFilePath(), false); return; }
         try {
             File audioFile = new File(sound.getFilePath());
             AudioInputStream audioStream = AudioSystem.getAudioInputStream(audioFile);
@@ -42,6 +47,7 @@ public class AudioPlayer {
      */
     public static void loop(Sound sound) {
         stop(); // We stop the last sound
+        if (WEB) { webPlay(sound.getFilePath(), true); return; }
         try {
             File audioFile = new File(sound.getFilePath());
             AudioInputStream audioStream = AudioSystem.getAudioInputStream(audioFile);
@@ -59,6 +65,7 @@ public class AudioPlayer {
      * If so, the playback is stopped, and the clip is closed to release resources.
      */
     public static void stop() {
+        if (WEB) { webStop(); return; }
         if (clip != null && clip.isRunning()) {
             clip.stop();
             clip.close();

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>JavaPong</title>
+  <script src="https://cjrtnc.leaningtech.com/5.0/loader.js"></script>
+</head>
+<body style="margin:0;background:#000;color:#aaa;font-family:sans-serif;text-align:center">
+  <p>2 joueurs : <b>Z / S</b> (gauche) et <b>↑ / ↓</b> (droite)</p>
+  <script type="module">
+    // CheerpJ has no audio mixer for javax.sound: utils.AudioPlayer calls these natives instead.
+    let music = null;
+    const sounds = {}; // one reused element per file (stays unlocked once played)
+    const start = (a) => a.play().catch(() => {
+      // Autoplay blocked until the first user interaction
+      const retry = () => { if (music === a) a.play(); };
+      addEventListener("pointerdown", retry, { once: true, capture: true });
+      addEventListener("keydown", retry, { once: true, capture: true });
+    });
+    const natives = {
+      async Java_utils_AudioPlayer_webPlay(lib, path, loop) {
+        const a = sounds[path] ??= new Audio(path); // relative to this page, e.g. resources/sounds/...
+        a.currentTime = 0;
+        if (loop) { if (music !== a) music?.pause(); music = a; a.loop = true; start(a); }
+        else a.play().catch(() => {});
+      },
+      async Java_utils_AudioPlayer_webStop(lib) { music?.pause(); music = null; },
+    };
+
+    await cheerpjInit({ version: 17, javaProperties: ["javapong.root=/app/javapong"], natives });
+    cheerpjCreateDisplay(1000, 650);
+    await cheerpjRunJar("/app/javapong/JavaPong.jar");
+  </script>
+</body>
+</html>

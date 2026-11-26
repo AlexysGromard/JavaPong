@@ -32,7 +32,7 @@ public class Options extends View {
     Options() {
         setBackground(new java.awt.Color(13, 13, 13));
         try {
-            backgroundImage = javax.imageio.ImageIO.read(new java.io.File("resources/menu_background.png"));
+            backgroundImage = javax.imageio.ImageIO.read(utils.AppFiles.get("resources/menu_background.png"));
         } catch (Exception e) {
             e.printStackTrace();
         }

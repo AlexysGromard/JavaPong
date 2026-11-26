@@ -44,7 +44,7 @@ public class FontManager {
                     case MEDIUM -> "fonts/Orbitron-Medium.ttf";
                     default -> "fonts/Orbitron-Regular.ttf";
                 };
-                Font font = Font.createFont(Font.TRUETYPE_FONT, new File(fileName));
+                Font font = Font.createFont(Font.TRUETYPE_FONT, AppFiles.get(fileName));
                 GraphicsEnvironment.getLocalGraphicsEnvironment().registerFont(font);
                 baseFonts.put(style, font);
             } catch (Exception e) {
