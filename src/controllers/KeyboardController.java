@@ -56,9 +56,9 @@ public class KeyboardController extends KeyAdapter implements PaddleController {
      */
     @Override
     public void keyPressed(KeyEvent e) {
-        if (e.getKeyCode() == keyUpCode) {
+        if (matches(e, keyUpCode)) {
             isUpPressed = true;
-        } else if (e.getKeyCode() == keyDownCode) {
+        } else if (matches(e, keyDownCode)) {
             isDownPressed = true;
         }
     }
@@ -71,11 +71,21 @@ public class KeyboardController extends KeyAdapter implements PaddleController {
      */
     @Override
     public void keyReleased(KeyEvent e) {
-        if (e.getKeyCode() == keyUpCode) {
+        if (matches(e, keyUpCode)) {
             isUpPressed = false;
-        } else if (e.getKeyCode() == keyDownCode) {
+        } else if (matches(e, keyDownCode)) {
             isDownPressed = false;
         }
+    }
+
+    /**
+     * Checks the key code, or the typed letter for letter keys: in the browser (CheerpJ)
+     * key codes follow the QWERTY position, so Z on an AZERTY keyboard comes as VK_W.
+     */
+    private static boolean matches(KeyEvent e, int code) {
+        if (e.getKeyCode() == code) return true;
+        char c = Character.toUpperCase(e.getKeyChar());
+        return code >= KeyEvent.VK_A && code <= KeyEvent.VK_Z && c == code;
     }
 
     /**
